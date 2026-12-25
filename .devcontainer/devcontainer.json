@@ -1,9 +1,18 @@
 {
-  "name": "Java Web - Maven & Tomcat",
-  "image": "mcr.microsoft.com/devcontainers/java:17",
+  "name": "Cours JSP - Java 17 et Tomcat 9",
+  "image": "mcr.microsoft.com/devcontainers/java:1-17-bookworm",
   "features": {
-    "ghcr.io/devcontainers/features/maven:1": {}
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "17",
+      "installMaven": true
+    }
   },
   "forwardPorts": [8080],
-  "postCreateCommand": "mvn -version"
+  "portsAttributes": {
+    "8080": {
+      "label": "Application JSP",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/setup-tomcat.sh"
 }
